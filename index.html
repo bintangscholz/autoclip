@@ -30,11 +30,10 @@
     font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  button,input,select,textarea{font:inherit}
+  button,input,select{font:inherit}
   button{cursor:pointer}
   .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
 
-  /* ---------- header ---------- */
   header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
   .logo{
     width:44px;height:44px;border-radius:12px;background:var(--red);flex:0 0 auto;
@@ -53,7 +52,6 @@
   .lede{color:var(--muted);font-size:15.5px;font-weight:500;line-height:1.65;max-width:680px;margin:10px 0 22px}
   .lede b{color:var(--ink)}
 
-  /* ---------- layout ---------- */
   .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
   .grid>*{min-width:0}
   @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -66,13 +64,6 @@
   .card .hint{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 14px 36px}
   @media (max-width:480px){.card{padding:16px}.card .hint{margin-left:0}}
 
-  /* ---------- link input ---------- */
-  .linkrow{display:flex;gap:10px}
-  .linkrow input{
-    flex:1;min-width:0;min-height:50px;border:1.5px solid var(--line);border-radius:12px;
-    background:var(--surface2);color:var(--ink);padding:0 14px;font-size:15px;outline:none;
-  }
-  .linkrow input:focus{border-color:var(--red)}
   .btn{
     min-height:50px;border:0;border-radius:12px;padding:0 20px;
     font-family:"Sora",sans-serif;font-weight:700;font-size:15px;letter-spacing:-.01em;
@@ -81,13 +72,14 @@
   .btn:hover{background:var(--red-dark)}
   .btn.ghost{background:var(--chip);color:var(--ink)}
   .btn.ghost:hover{background:var(--line)}
+  .btn.green{background:var(--green)}
+  .btn.green:hover{background:#077a40}
   .btn:disabled{opacity:.45;cursor:not-allowed}
+  .bigbtn{width:100%;min-height:56px;font-size:16px;border-radius:14px}
+  .smallbtn{min-height:44px;padding:0 16px;border-radius:10px;font-size:14px}
   .err{color:var(--red);font-size:13.5px;font-weight:600;margin:10px 0 0;display:none}
   .err.show{display:block}
-  .okmsg{color:var(--green);font-size:13.5px;font-weight:600;margin:10px 0 0;display:none}
-  .okmsg.show{display:block}
 
-  /* ---------- option groups ---------- */
   .group{margin-bottom:18px}
   .group:last-child{margin-bottom:0}
   .group > label,.group > .glabel{display:block;font-family:"Sora",sans-serif;font-weight:700;font-size:14px;letter-spacing:-.01em;margin-bottom:4px}
@@ -107,15 +99,43 @@
   }
   select:focus,.textin:focus{border-color:var(--red)}
 
-  .manualtime{display:none;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
-  .manualtime.show{display:flex}
-  .manualtime .tfield{display:flex;align-items:center;gap:8px}
-  .manualtime input{
-    width:76px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;text-align:center;
-    background:var(--surface2);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:16px;outline:none;
+  /* file picker */
+  .filepick{
+    width:100%;text-align:left;color:var(--ink);
+    display:flex;align-items:center;gap:12px;min-height:68px;cursor:pointer;
+    border:1.5px dashed var(--line);background:var(--surface2);border-radius:14px;padding:14px 16px;
   }
-  .manualtime input:focus{border-color:var(--red)}
-  .manualtime span{color:var(--muted);font-size:13.5px;font-weight:600}
+  .filepick:focus-visible,.filepick.drag{border-color:var(--red)}
+  .filepick svg{width:26px;height:26px;color:var(--red);flex:0 0 auto}
+  .filepick .fname{font-family:"Sora",sans-serif;font-weight:700;font-size:14.5px;letter-spacing:-.01em;word-break:break-word}
+  .filepick .fsub{display:block;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:3px;line-height:1.45}
+  .filemeta{display:none;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .filemeta.show{display:flex}
+  .tag{
+    font-size:12.5px;font-weight:600;background:var(--surface2);border:1px solid var(--line);
+    border-radius:999px;padding:5px 11px;
+  }
+  .tag b{font-family:"JetBrains Mono",monospace;font-weight:700}
+
+  /* manual cut */
+  .cutrow{margin-bottom:16px}
+  .cutrow:last-child{margin-bottom:0}
+  .cuthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .cuthead label{font-family:"Sora",sans-serif;font-weight:700;font-size:14px}
+  .timein{
+    width:84px;min-height:42px;border:1.5px solid var(--line);border-radius:10px;text-align:center;
+    background:var(--surface2);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:15px;outline:none;
+  }
+  .timein:focus{border-color:var(--red)}
+  input[type="range"]{width:100%;min-height:36px;accent-color:var(--red);margin:0}
+  .cutsummary{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;
+    background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    font-size:13.5px;font-weight:600;color:var(--muted);
+  }
+  .cutsummary b{color:var(--ink);font-family:"JetBrains Mono",monospace}
+  .cutsummary .spacer{flex:1}
+  .playrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 
   .switchrow{display:flex;align-items:center;gap:14px;justify-content:space-between}
   .switch{
@@ -130,15 +150,7 @@
   .subopts{margin-top:16px}
   .subopts.off{opacity:.4;pointer-events:none}
 
-  textarea.note{
-    width:100%;min-height:76px;border:1.5px solid var(--line);border-radius:12px;resize:vertical;
-    background:var(--surface2);color:var(--ink);padding:12px 14px;font-size:15px;outline:none;line-height:1.5;
-  }
-  textarea.note:focus{border-color:var(--red)}
-
-  .bigbtn{width:100%;min-height:56px;font-size:16px;border-radius:14px}
-
-  /* ---------- phone preview ---------- */
+  /* phone preview */
   .previewcol{position:sticky;top:16px}
   @media (max-width:860px){.previewcol{position:static;order:-1}}
   .phone{
@@ -149,21 +161,19 @@
     position:relative;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;
   }
   .screen .empty{
-    position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;
+    position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;z-index:2;
     color:#c9cdd8;background:radial-gradient(120% 90% at 50% 0%,#2a2f42 0%,#101218 65%);
   }
   .empty svg{width:52px;height:52px;margin:0 auto 12px;color:var(--red)}
   .empty p{margin:0;font-size:14px;line-height:1.55}
   .empty p b{color:#fff}
-  .vidwrap{position:absolute;inset:0;display:none}
-  .vidwrap.show{display:block}
-  .vidwrap iframe{border:0;position:absolute}
-  /* crop tengah: video 16:9 diperbesar sampai memenuhi tinggi layar 9:16 */
-  .vidwrap.crop iframe{height:100%;aspect-ratio:16/9;left:50%;top:0;transform:translateX(-50%)}
-  /* blur / fit: video utuh di tengah */
-  .vidwrap.fit iframe{width:100%;aspect-ratio:16/9;left:0;top:50%;transform:translateY(-50%)}
-  .vidwrap.fit{background:linear-gradient(180deg,#232838,#0c0e14 55%,#232838)}
-  .vidwrap.fit.solid{background:#000}
+  .screen video{position:absolute;inset:0;width:100%;height:100%;display:none}
+  .screen.hasvideo video{display:block}
+  #bgvideo{object-fit:cover;filter:blur(26px) brightness(.72);transform:scale(1.25)}
+  #mainvideo{object-fit:cover}
+  .screen.fmt-blur #mainvideo{object-fit:contain}
+  .screen.fmt-fit #mainvideo{object-fit:contain}
+  .screen.fmt-crop #bgvideo,.screen.fmt-fit #bgvideo{display:none!important}
   .subtitle{
     position:absolute;left:12px;right:12px;text-align:center;z-index:3;pointer-events:none;
     font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:.01em;
@@ -178,7 +188,7 @@
   .subtitle.hidden{display:none}
   .recbar{
     position:absolute;top:12px;left:12px;right:12px;z-index:3;display:flex;justify-content:space-between;
-    align-items:center;pointer-events:none;
+    align-items:center;pointer-events:none;gap:8px;
   }
   .recbar .fmt{
     font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:#fff;
@@ -186,25 +196,14 @@
   }
   .recbar .dur{
     font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:#fff;
-    background:var(--red);border-radius:999px;padding:5px 10px;
+    background:var(--red);border-radius:999px;padding:5px 10px;white-space:nowrap;
   }
   .previewcap{text-align:center;color:var(--muted);font-size:13px;line-height:1.55;margin:14px auto 0;max-width:320px}
   .previewcap b{color:var(--ink)}
 
-  /* ---------- download ---------- */
-  .filepick{
-    position:relative;display:flex;align-items:center;gap:12px;min-height:60px;cursor:pointer;
-    border:1.5px dashed var(--line);background:var(--surface2);border-radius:14px;padding:14px 16px;
-  }
-  .filepick:focus-within{border-color:var(--red)}
-  .filepick svg{width:24px;height:24px;color:var(--red);flex:0 0 auto}
-  .filepick .fname{font-family:"Sora",sans-serif;font-weight:700;font-size:14.5px;letter-spacing:-.01em;word-break:break-word}
-  .filepick .fsub{display:block;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:3px;line-height:1.45}
-  .filepick input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  /* download */
   .dlbtn{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;margin-top:12px}
   .dlbtn svg{width:20px;height:20px;flex:0 0 auto}
-  .btn.green{background:var(--green)}
-  .btn.green:hover{background:#077a40}
   .progress{display:none;margin-top:16px}
   .progress.show{display:block}
   .progress .track{height:10px;border-radius:999px;background:var(--chip);overflow:hidden}
@@ -214,39 +213,9 @@
   .dlresult.show{display:block}
   .dlresult video{width:min(260px,100%);aspect-ratio:9/16;background:#000;border-radius:16px;object-fit:contain}
   .dlresult .rmeta{color:var(--muted);font-size:13.5px;font-weight:700;margin:12px 0 0}
-  .hiddenvideo{display:none}
 
-  /* ---------- queue ---------- */
-  .queue-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .queue-head h2{margin:0}
-  .count{
-    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;background:var(--chip);
-    border-radius:999px;padding:4px 12px;
-  }
-  .queue-head .spacer{flex:1}
-  .smallbtn{min-height:44px;padding:0 16px;border-radius:10px;font-size:14px}
-  .qempty{color:var(--muted);font-size:14.5px;line-height:1.6;margin:12px 0 2px}
-  .qitem{
-    border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;background:var(--surface2);
-  }
-  .qitem .qtop{display:flex;gap:10px;align-items:flex-start}
-  .qthumb{width:92px;aspect-ratio:16/9;border-radius:8px;object-fit:cover;flex:0 0 auto;background:#000}
-  .qitem .qlink{font-size:13px;color:var(--muted);word-break:break-all;line-height:1.45}
-  .qitem .qlink a{color:var(--red);font-weight:600;text-decoration:none}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .tag{
-    font-size:12.5px;font-weight:600;background:var(--surface);border:1px solid var(--line);
-    border-radius:999px;padding:5px 11px;
-  }
-  .qnote{font-size:13.5px;color:var(--muted);line-height:1.55;margin:10px 0 0}
-  .qactions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-  .qstatus{font-size:12.5px;font-weight:700;color:var(--amber);margin-top:10px;display:flex;align-items:center;gap:7px}
-  .qstatus::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber)}
-
-  /* ---------- how it works ---------- */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
-  @media (max-width:480px){.steps{grid-template-columns:1fr}}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:860px){.steps{grid-template-columns:1fr}}
   .stepbox{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
   .stepbox .n{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--red);font-size:13px}
   .stepbox h3{font-family:"Sora",sans-serif;margin:6px 0 6px;font-size:15px;letter-spacing:-.01em}
@@ -276,34 +245,53 @@
       <h1>Auto Clip 9:16</h1>
       <p>oleh <b>Bintang Scholz</b></p>
     </div>
-    <div class="badge916">16:9 <span>→</span> 9:16</div>
+    <div class="badge916">9:16 <span>·</span> HD</div>
   </header>
 
-  <p class="lede">Tempel link video YouTube, atur durasi potongannya, nyalakan subtitle otomatisnya, lalu kirim permintaannya. <b>Bagian terbaik videonya dipilihkan buat kamu</b>, dipotong jadi vertikal 9:16 siap upload ke Shorts, TikTok, atau Reels. Punya file videonya? Klipnya juga bisa dibuat dan <b>diunduh langsung</b> di halaman ini.</p>
+  <p class="lede">Pilih <b>file video dari HP atau komputermu</b>, tentukan sendiri bagian yang mau dipotong, lalu hasilnya <b>otomatis jadi vertikal 9:16 kualitas HD</b> dan langsung bisa diunduh. Tanpa link, tanpa antrean — semua dikerjakan langsung di browser ini.</p>
 
   <div class="grid">
     <div>
-      <!-- 1. Link -->
+      <!-- 1. File -->
       <section class="card">
-        <h2><span class="stepnum">1</span> Tempel link YouTube</h2>
-        <p class="hint">Link video biasa, Shorts, atau link pendek youtu.be — semuanya bisa.</p>
-        <div class="linkrow">
-          <input id="ytlink" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" aria-label="Link video YouTube">
-          <button class="btn ghost" id="pastebtn" type="button">Tempel</button>
-        </div>
-        <p class="err" id="linkerr">Link-nya belum kebaca sebagai video YouTube. Cek lagi ya, contohnya: youtube.com/watch?v=… atau youtu.be/…</p>
-        <p class="okmsg" id="linkok">Video ketemu — pratinjaunya tampil di layar HP sebelah. Lanjut atur potongannya di bawah.</p>
+        <h2><span class="stepnum">1</span> Pilih file video</h2>
+        <p class="hint">Video dari galeri HP atau komputer, format MP4, MOV, atau WebM. File-nya tidak diunggah ke mana-mana.</p>
+        <button class="filepick" id="filepick" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+          <span>
+            <span class="fname" id="clipfilename">Pilih file video</span>
+            <span class="fsub" id="clipfilemeta">Ketuk di sini, atau seret file videonya ke kotak ini</span>
+          </span>
+        </button>
+        <div class="filemeta" id="filemeta"></div>
+        <p class="err" id="fileerr"></p>
       </section>
 
-      <!-- 2. Potongan -->
+      <!-- 2. Potong manual -->
       <section class="card">
-        <h2><span class="stepnum">2</span> Atur potongannya</h2>
-        <p class="hint">Berapa detik per klip, dan bagian mana yang diambil.</p>
+        <h2><span class="stepnum">2</span> Potong manual</h2>
+        <p class="hint">Geser penanda mulai dan selesai, atau ketik waktunya (menit:detik). Pratinjaunya tampil di layar HP.</p>
 
-        <div class="group">
-          <span class="glabel">Durasi per klip</span>
-          <p class="gsub">Buat Shorts, 30–45 detik biasanya paling enak ditonton sampai habis.</p>
-          <div class="chips" id="durations" role="group" aria-label="Durasi per klip">
+        <div class="cutrow">
+          <div class="cuthead">
+            <label for="startrange">Mulai dari</label>
+            <input class="timein" id="starttext" type="text" inputmode="numeric" value="0:00" aria-label="Waktu mulai, menit titik dua detik">
+          </div>
+          <input type="range" id="startrange" min="0" max="0" step="0.1" value="0" disabled aria-label="Geser waktu mulai">
+        </div>
+
+        <div class="cutrow">
+          <div class="cuthead">
+            <label for="endrange">Sampai</label>
+            <input class="timein" id="endtext" type="text" inputmode="numeric" value="0:30" aria-label="Waktu selesai, menit titik dua detik">
+          </div>
+          <input type="range" id="endrange" min="0" max="0" step="0.1" value="0" disabled aria-label="Geser waktu selesai">
+        </div>
+
+        <div class="group" style="margin-top:16px">
+          <span class="glabel">Durasi cepat</span>
+          <p class="gsub">Atur panjang potongannya dari titik mulai.</p>
+          <div class="chips" id="durations" role="group" aria-label="Durasi potongan">
             <button class="chip" type="button" data-val="15" aria-pressed="false"><span class="mono">15</span> detik</button>
             <button class="chip" type="button" data-val="30" aria-pressed="true"><span class="mono">30</span> detik</button>
             <button class="chip" type="button" data-val="45" aria-pressed="false"><span class="mono">45</span> detik</button>
@@ -312,35 +300,19 @@
           </div>
         </div>
 
-        <div class="group">
-          <span class="glabel">Bagian yang dipotong</span>
-          <p class="gsub">Mode rekomendasi: omongan di video dibaca dulu, lalu dipilihkan momen paling nendang buat klip — hook-nya kuat, lucu, atau insight-nya dapet.</p>
-          <div class="chips" id="modes" role="group" aria-label="Mode potong">
-            <button class="chip" type="button" data-val="rekomendasi" aria-pressed="true">Rekomendasi terbaik</button>
-            <button class="chip" type="button" data-val="manual" aria-pressed="false">Pilih menit sendiri</button>
-          </div>
-          <div class="manualtime" id="manualtime">
-            <span>Mulai dari menit</span>
-            <div class="tfield">
-              <input id="startmin" type="number" min="0" max="599" value="0" aria-label="Menit mulai">
-              <span>:</span>
-              <input id="startsec" type="number" min="0" max="59" value="0" aria-label="Detik mulai">
-            </div>
-            <span id="manualsummary"></span>
-          </div>
+        <div class="cutsummary">
+          <span>Potongan <b id="cutrange">0:00 – 0:30</b></span>
+          <span>Panjang <b id="cutlength">30 detik</b></span>
+          <span class="spacer"></span>
+          <span>Posisi sekarang <b id="nowtime">0:00</b></span>
         </div>
 
-        <div class="group">
-          <span class="glabel">Jumlah klip</span>
-          <p class="gsub">Dari satu video bisa dibuatkan beberapa klip sekaligus.</p>
-          <div class="chips" id="counts" role="group" aria-label="Jumlah klip">
-            <button class="chip" type="button" data-val="1" aria-pressed="false">1 klip</button>
-            <button class="chip" type="button" data-val="3" aria-pressed="true">3 klip</button>
-            <button class="chip" type="button" data-val="5" aria-pressed="false">5 klip</button>
-          </div>
+        <div class="playrow">
+          <button class="btn ghost smallbtn" id="playclip" type="button" disabled>▶ Putar potongan</button>
+          <button class="btn ghost smallbtn" id="playpause" type="button" disabled>Putar / jeda video</button>
         </div>
 
-        <div class="group">
+        <div class="group" style="margin-top:18px">
           <span class="glabel">Gaya format 9:16</span>
           <p class="gsub">Lihat bedanya langsung di pratinjau layar HP.</p>
           <div class="chips" id="formats" role="group" aria-label="Gaya format 9:16">
@@ -349,22 +321,35 @@
             <button class="chip" type="button" data-val="fit" aria-pressed="false">Video utuh + hitam</button>
           </div>
         </div>
+
+        <div class="group">
+          <span class="glabel">Kualitas hasil</span>
+          <p class="gsub">Otomatis HD. Full HD paling jernih; HD ukuran file-nya lebih kecil.</p>
+          <div class="chips" id="qualities" role="group" aria-label="Kualitas hasil">
+            <button class="chip" type="button" data-val="fhd" aria-pressed="true">Full HD <span class="mono">1080×1920</span></button>
+            <button class="chip" type="button" data-val="hd" aria-pressed="false">HD <span class="mono">720×1280</span></button>
+          </div>
+        </div>
       </section>
 
-      <!-- 3. Subtitle -->
+      <!-- 3. Teks -->
       <section class="card">
-        <h2><span class="stepnum">3</span> Subtitle otomatis</h2>
-        <p class="hint">Omongan di video diubah jadi teks dan ditempel langsung di klipnya (burn-in), gaya teks Shorts yang gede dan jelas.</p>
+        <h2><span class="stepnum">3</span> Teks di video</h2>
+        <p class="hint">Opsional. Tulis teksnya sendiri, nanti ditempel langsung di videonya.</p>
 
         <div class="switchrow">
           <div>
-            <div style="font-weight:700;font-size:14.5px">Subtitle teks</div>
-            <div style="color:var(--muted);font-size:13px;margin-top:2px">Nyalakan biar klip tetap enak ditonton tanpa suara.</div>
+            <div style="font-weight:700;font-size:14.5px">Tempel teks</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:2px">Judul atau kalimat penarik di klipmu.</div>
           </div>
-          <button class="switch" id="subswitch" type="button" role="switch" aria-checked="true" aria-label="Subtitle teks"></button>
+          <button class="switch" id="subswitch" type="button" role="switch" aria-checked="true" aria-label="Tempel teks"></button>
         </div>
 
         <div class="subopts" id="subopts">
+          <div class="group" style="margin-top:16px">
+            <label for="subsample">Isi teksnya</label>
+            <input class="textin" id="subsample" type="text" placeholder="Contoh: ini bagian paling serunya!" maxlength="80">
+          </div>
           <div class="two">
             <div class="group">
               <label for="substyle">Gaya teks</label>
@@ -375,55 +360,23 @@
               </select>
             </div>
             <div class="group">
-              <label for="sublang">Bahasa subtitle</label>
-              <select id="sublang">
-                <option value="otomatis" selected>Otomatis ikut video</option>
-                <option value="Indonesia">Bahasa Indonesia</option>
-                <option value="Inggris">Bahasa Inggris</option>
-              </select>
+              <span class="glabel">Posisi teks</span>
+              <div class="chips" id="subpos" role="group" aria-label="Posisi teks">
+                <button class="chip" type="button" data-val="bawah" aria-pressed="true">Di bawah</button>
+                <button class="chip" type="button" data-val="tengah" aria-pressed="false">Di tengah</button>
+              </div>
             </div>
-          </div>
-          <div class="group" style="margin-top:16px">
-            <span class="glabel">Posisi teks</span>
-            <div class="chips" id="subpos" role="group" aria-label="Posisi subtitle" style="margin-top:8px">
-              <button class="chip" type="button" data-val="bawah" aria-pressed="true">Di bawah</button>
-              <button class="chip" type="button" data-val="tengah" aria-pressed="false">Di tengah</button>
-            </div>
-          </div>
-          <div class="group" style="margin-top:16px">
-            <label for="subsample">Contoh teks buat pratinjau</label>
-            <p class="gsub">Buat lihat tampilannya. Teks ini juga yang ditempel kalau kamu buat klip langsung dari file di langkah 5; buat antrean YouTube, subtitle aslinya dari omongan di video.</p>
-            <input class="textin" id="subsample" type="text" value="ini bagian paling serunya!" maxlength="80">
           </div>
         </div>
       </section>
 
-      <!-- 4. Kirim -->
+      <!-- 4. Buat & unduh -->
       <section class="card">
-        <h2><span class="stepnum">4</span> Catatan &amp; antrekan</h2>
-        <p class="hint">Ada permintaan khusus? Tulis di sini, misalnya “ambil bagian yang lucu aja” atau “judulnya sekalian dibuatkan”.</p>
-        <div class="group">
-          <textarea class="note" id="note" placeholder="Catatan buat yang motong (boleh kosong)…"></textarea>
-        </div>
-        <button class="btn bigbtn" id="addqueue" type="button">Masukkan ke antrean klip</button>
-        <p class="err" id="queueerr">Tempel dulu link YouTube yang valid di langkah 1, baru bisa diantrekan.</p>
-      </section>
-
-      <!-- 5. Unduh -->
-      <section class="card" id="downloadcard">
-        <h2><span class="stepnum">5</span> Unduh videonya</h2>
-        <p class="hint">Punya file videonya di HP atau komputer? Pilih filenya di sini. Klip 9:16-nya dibuat langsung di browser ini mengikuti durasi, format, dan gaya subtitle pilihanmu, lalu siap diunduh. Buat link YouTube, pakai antrean di atas dan hasil potongannya dikirim di chat.</p>
-        <label class="filepick">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
-          <span>
-            <span class="fname" id="clipfilename">Pilih file video</span>
-            <span class="fsub" id="clipfilemeta">MP4, MOV, atau WebM dari perangkatmu</span>
-          </span>
-          <input id="clipfile" type="file" accept="video/*">
-        </label>
-        <button class="btn bigbtn dlbtn" id="makeclip" type="button" disabled>
+        <h2><span class="stepnum">4</span> Buat klip &amp; unduh</h2>
+        <p class="hint">Klipnya dibuat langsung di browser ini sesuai potongan pilihanmu, otomatis vertikal 9:16 kualitas HD. Prosesnya berjalan sepanjang durasi potongan, jadi jangan tutup halaman ini sampai selesai.</p>
+        <button class="btn bigbtn dlbtn" id="makeclip" type="button" disabled style="margin-top:0">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
-          Buat klip &amp; unduh video
+          Buat klip HD
         </button>
         <p class="err" id="dlerr"></p>
         <div class="progress" id="dlprogress" aria-live="polite">
@@ -434,63 +387,49 @@
         <div class="dlresult" id="dlresult">
           <video id="dlvideo" controls playsinline></video>
           <p class="rmeta" id="dlmeta"></p>
-          <a class="btn bigbtn dlbtn green" id="downloadlink" href="#" download="auto-clip-9-16.webm">
+          <a class="btn bigbtn dlbtn green" id="downloadlink" href="#" download="auto-clip-9-16-hd.mp4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
             Unduh video
           </a>
         </div>
-        <video class="hiddenvideo" id="clipsource" playsinline preload="auto"></video>
-        <canvas id="clipcanvas" width="720" height="1280" hidden></canvas>
+        <canvas id="clipcanvas" width="1080" height="1920" hidden></canvas>
       </section>
     </div>
 
     <!-- Preview -->
     <div class="previewcol">
       <div class="phone" aria-label="Pratinjau klip 9:16">
-        <div class="screen">
+        <div class="screen fmt-crop" id="screen">
+          <video id="bgvideo" playsinline muted preload="auto" aria-hidden="true"></video>
+          <video id="mainvideo" playsinline preload="auto"></video>
           <div class="empty" id="empty">
             <div>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12Z"/></svg>
-              <p><b>Pratinjau 9:16</b><br>Tempel link YouTube,<br>videonya tampil di sini.</p>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+              <p><b>Pratinjau 9:16 HD</b><br>Pilih file video,<br>videonya tampil di sini.</p>
             </div>
           </div>
-          <div class="vidwrap crop" id="vidwrap"></div>
           <div class="recbar">
-            <span class="fmt">9:16</span>
+            <span class="fmt" id="fmtbadge">1080×1920</span>
             <span class="dur" id="durbadge">30 dtk</span>
           </div>
-          <div class="subtitle style-kuning pos-bawah" id="subtitle"><span id="subtitletext">ini bagian paling serunya!</span></div>
+          <div class="subtitle style-kuning pos-bawah hidden" id="subtitle"><span id="subtitletext"></span></div>
         </div>
       </div>
-      <p class="previewcap" id="previewcap">Pratinjau ini nunjukin <b>format &amp; gaya subtitle</b> pilihanmu. Hasil klip aslinya dipotong rapi mengikuti subjek di video.</p>
+      <p class="previewcap">Pratinjau ini persis <b>format, gaya, dan teks</b> yang akan jadi hasil klipmu.</p>
     </div>
   </div>
 
-  <!-- Queue -->
-  <section class="card" id="queuecard">
-    <div class="queue-head">
-      <h2>Antrean klip</h2>
-      <span class="count" id="queuecount">0 permintaan</span>
-      <span class="spacer"></span>
-      <button class="btn ghost smallbtn" id="copyall" type="button" disabled>Salin semua permintaan</button>
-    </div>
-    <p class="qempty" id="qempty">Belum ada permintaan. Atur klipmu di atas, lalu tekan <b>“Masukkan ke antrean klip”</b> — permintaannya muncul di sini, tinggal disalin dan dikirim ke chat buat diproses.</p>
-    <div id="queuelist"></div>
-  </section>
-
-  <!-- How -->
   <section class="card">
     <h2 style="margin-bottom:14px">Cara kerjanya</h2>
     <div class="steps">
-      <div class="stepbox"><div class="n">01</div><h3>Atur di web ini</h3><p>Tempel link, pilih durasi, gaya 9:16, dan subtitle-nya. Masukkan ke antrean.</p></div>
-      <div class="stepbox"><div class="n">02</div><h3>Kirim permintaannya</h3><p>Tekan “Salin permintaan”, lalu tempel &amp; kirim di chat. Itu tanda klipmu mulai diproses.</p></div>
-      <div class="stepbox"><div class="n">03</div><h3>Dipotong &amp; diberi subtitle</h3><p>Video diunduh, omongannya ditranskrip, momen terbaiknya dipilih, lalu dirender vertikal 9:16 dengan subtitle nempel.</p></div>
-      <div class="stepbox"><div class="n">04</div><h3>Unduh &amp; upload</h3><p>Klip dari antrean YouTube kamu terima di chat. Klip dari file sendiri bisa langsung diunduh pakai tombol unduh di langkah 5, siap upload ke Shorts / TikTok / Reels.</p></div>
+      <div class="stepbox"><div class="n">01</div><h3>Pilih file videomu</h3><p>Ambil video dari galeri HP atau komputer. File-nya tetap di perangkatmu, tidak diunggah.</p></div>
+      <div class="stepbox"><div class="n">02</div><h3>Potong manual</h3><p>Geser penanda mulai dan selesai sampai pas, pilih gaya 9:16-nya, tambahkan teks kalau mau.</p></div>
+      <div class="stepbox"><div class="n">03</div><h3>Unduh hasil HD-nya</h3><p>Tekan “Buat klip HD”, tunggu prosesnya, lalu unduh. Siap upload ke Shorts, TikTok, atau Reels.</p></div>
     </div>
   </section>
 
   <footer>
-    <b>Auto Clip 9:16</b> oleh Bintang Scholz · Buat video orang lain, pastikan kamu punya izin atau pakai buat komentar/reaksi, biar channel-mu aman dari copyright.
+    <b>Auto Clip 9:16</b> oleh Bintang Scholz · Potong file videomu sendiri jadi vertikal HD, langsung dari browser.
   </footer>
 </div>
 
@@ -499,22 +438,28 @@
 <script>
 (function(){
   "use strict";
+  var QUALITY = {
+    fhd: { w:1080, h:1920, vbps:16000000, label:"Full HD 1080×1920" },
+    hd:  { w:720,  h:1280, vbps:8000000,  label:"HD 720×1280" }
+  };
   var state = {
-    videoId: null,
-    duration: 30,
-    mode: "rekomendasi",
-    count: 3,
     format: "crop",
+    quality: "fhd",
     subtitle: true,
     subStyle: "kuning",
-    subLang: "otomatis",
-    subPos: "bawah"
+    subPos: "bawah",
+    start: 0,
+    end: 30,
+    duration: 0
   };
-  var queue = [];
+  var clipFile = null;
+  var clipObjectUrl = null, resultObjectUrl = null;
+  var recorder = null, recordTimer = null, recordRaf = null, recording = false;
+  var previewClip = false;
 
   function $(id){ return document.getElementById(id); }
-  var linkInput = $("ytlink"), linkErr = $("linkerr"), linkOk = $("linkok");
-  var vidwrap = $("vidwrap"), empty = $("empty"), subtitleEl = $("subtitle");
+  var mainVideo = $("mainvideo"), bgVideo = $("bgvideo"), screen = $("screen");
+  var subtitleEl = $("subtitle");
 
   var toastTimer = null;
   function toast(msg){
@@ -525,120 +470,114 @@
     toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
   }
 
-  function extractId(url){
-    if(!url) return null;
-    url = url.trim();
-    var patterns = [
-      /(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/|v\/))([A-Za-z0-9_-]{11})/,
-      /youtu\.be\/([A-Za-z0-9_-]{11})/,
-      /^([A-Za-z0-9_-]{11})$/
-    ];
-    for(var i=0;i<patterns.length;i++){
-      var m = url.match(patterns[i]);
-      if(m) return m[1];
+  function fmtTime(totalSec){
+    totalSec = Math.max(0, Math.round(totalSec));
+    var m = Math.floor(totalSec / 60), s = totalSec % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function parseTime(text){
+    if(!text) return null;
+    var parts = String(text).trim().split(":");
+    if(parts.length === 1){
+      var only = parseFloat(parts[0].replace(",", "."));
+      return isFinite(only) ? only : null;
+    }
+    if(parts.length === 2 || parts.length === 3){
+      var total = 0;
+      for(var i = 0; i < parts.length; i++){
+        var n = parseFloat(parts[i].replace(",", "."));
+        if(!isFinite(n) || n < 0) return null;
+        total = total * 60 + n;
+      }
+      return total;
     }
     return null;
   }
+  function fmtSize(bytes){
+    if(bytes >= 1048576) return (bytes / 1048576).toFixed(1).replace(".", ",") + " MB";
+    return Math.max(1, Math.round(bytes / 1024)) + " KB";
+  }
+  function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
 
-  function applyFormat(){
-    vidwrap.className = "vidwrap" + (state.videoId ? " show" : "") +
-      (state.format === "crop" ? " crop" : " fit" + (state.format === "fit" ? " solid" : ""));
+  /* ---------- potongan manual ---------- */
+  function syncCutUI(){
+    $("startrange").value = state.start;
+    $("endrange").value = state.end;
+    $("starttext").value = fmtTime(state.start);
+    $("endtext").value = fmtTime(state.end);
+    $("cutrange").textContent = fmtTime(state.start) + " – " + fmtTime(state.end);
+    var len = Math.max(0, state.end - state.start);
+    $("cutlength").textContent = Math.round(len) + " detik";
+    $("durbadge").textContent = Math.round(len) + " dtk";
+  }
+  function setStart(v, seek){
+    var maxStart = state.duration ? Math.max(0, state.duration - 1) : v;
+    state.start = clamp(v, 0, maxStart);
+    if(state.end <= state.start) state.end = state.duration ? Math.min(state.duration, state.start + 1) : state.start + 1;
+    syncCutUI();
+    if(seek && clipFile) seekTo(state.start);
+  }
+  function setEnd(v){
+    var minEnd = state.start + 1;
+    var maxEnd = state.duration || v;
+    state.end = clamp(v, minEnd, Math.max(minEnd, maxEnd));
+    syncCutUI();
+  }
+  function seekTo(t){
+    try { mainVideo.currentTime = t; } catch(e){}
+    try { bgVideo.currentTime = t; } catch(e){}
   }
 
-  function loadVideo(id){
-    state.videoId = id;
-    if(id){
-      vidwrap.innerHTML = "";
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&playsinline=1";
-      f.title = "Pratinjau video YouTube";
-      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      f.allowFullscreen = true;
-      vidwrap.appendChild(f);
-      empty.style.display = "none";
-      linkErr.classList.remove("show");
-      linkOk.classList.add("show");
-    } else {
-      vidwrap.innerHTML = "";
-      empty.style.display = "grid";
-      linkOk.classList.remove("show");
-    }
-    applyFormat();
-  }
-
-  var debounce = null;
-  linkInput.addEventListener("input", function(){
-    clearTimeout(debounce);
-    debounce = setTimeout(function(){
-      var v = linkInput.value.trim();
-      if(!v){ loadVideo(null); linkErr.classList.remove("show"); return; }
-      var id = extractId(v);
-      if(id){ loadVideo(id); }
-      else { loadVideo(null); linkErr.classList.add("show"); }
-    }, 350);
+  $("startrange").addEventListener("input", function(){ setStart(parseFloat(this.value) || 0, true); });
+  $("endrange").addEventListener("input", function(){ setEnd(parseFloat(this.value) || 0); });
+  $("starttext").addEventListener("change", function(){
+    var v = parseTime(this.value);
+    if(v === null){ syncCutUI(); return; }
+    setStart(v, true);
+  });
+  $("endtext").addEventListener("change", function(){
+    var v = parseTime(this.value);
+    if(v === null){ syncCutUI(); return; }
+    setEnd(v);
   });
 
-  $("pastebtn").addEventListener("click", function(){
-    if(navigator.clipboard && navigator.clipboard.readText){
-      navigator.clipboard.readText().then(function(text){
-        if(text){ linkInput.value = text.trim(); linkInput.dispatchEvent(new Event("input")); }
-        else toast("Clipboard kosong — tempel manual aja ya.");
-      }).catch(function(){
-        linkInput.focus();
-        toast("Tekan lama kolomnya, lalu pilih Tempel.");
-      });
-    } else {
-      linkInput.focus();
-      toast("Tekan lama kolomnya, lalu pilih Tempel.");
-    }
-  });
-
-  function chipGroup(id, key, numeric, onChange){
+  function chipGroup(id, onPick){
     var box = $(id);
     box.addEventListener("click", function(e){
       var btn = e.target.closest(".chip");
       if(!btn) return;
       var chips = box.querySelectorAll(".chip");
-      for(var i=0;i<chips.length;i++) chips[i].setAttribute("aria-pressed","false");
-      btn.setAttribute("aria-pressed","true");
-      state[key] = numeric ? parseInt(btn.getAttribute("data-val"),10) : btn.getAttribute("data-val");
-      if(onChange) onChange();
+      for(var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-pressed", "true");
+      onPick(btn.getAttribute("data-val"));
     });
   }
 
-  chipGroup("durations","duration",true,function(){
-    $("durbadge").textContent = state.duration + " dtk";
-    updateManualSummary();
-    refreshClipMeta();
+  chipGroup("durations", function(val){
+    setEnd(state.start + parseInt(val, 10));
   });
-  chipGroup("modes","mode",false,function(){
-    $("manualtime").classList.toggle("show", state.mode === "manual");
-    updateManualSummary();
+  chipGroup("formats", function(val){
+    state.format = val;
+    screen.className = "screen fmt-" + val + (clipFile ? " hasvideo" : "");
   });
-  chipGroup("counts","count",true);
-  chipGroup("formats","format",false,applyFormat);
-  chipGroup("subpos","subPos",false,applySubtitle);
+  chipGroup("qualities", function(val){
+    state.quality = val;
+    var q = QUALITY[val];
+    $("fmtbadge").textContent = q.w + "×" + q.h;
+    var c = $("clipcanvas");
+    c.width = q.w; c.height = q.h;
+  });
+  chipGroup("subpos", function(val){
+    state.subPos = val;
+    applySubtitle();
+  });
 
-  function fmtTime(totalSec){
-    var m = Math.floor(totalSec/60), s = totalSec % 60;
-    return m + ":" + (s < 10 ? "0" : "") + s;
-  }
-  function startSeconds(){
-    var m = Math.max(0, parseInt($("startmin").value,10) || 0);
-    var s = Math.min(59, Math.max(0, parseInt($("startsec").value,10) || 0));
-    return m*60 + s;
-  }
-  function updateManualSummary(){
-    if(state.mode !== "manual") return;
-    var st = startSeconds();
-    $("manualsummary").textContent = "→ klip " + fmtTime(st) + "–" + fmtTime(st + state.duration);
-  }
-  $("startmin").addEventListener("input", updateManualSummary);
-  $("startsec").addEventListener("input", updateManualSummary);
-
+  /* ---------- teks ---------- */
   function applySubtitle(){
+    var text = ($("subsample").value || "").trim();
+    $("subtitletext").textContent = text;
     subtitleEl.className = "subtitle style-" + state.subStyle + " pos-" + state.subPos +
-      (state.subtitle ? "" : " hidden");
+      ((state.subtitle && text) ? "" : " hidden");
   }
   $("subswitch").addEventListener("click", function(){
     state.subtitle = !state.subtitle;
@@ -647,187 +586,141 @@
     applySubtitle();
   });
   $("substyle").addEventListener("change", function(){ state.subStyle = this.value; applySubtitle(); });
-  $("sublang").addEventListener("change", function(){ state.subLang = this.value; });
-  $("subsample").addEventListener("input", function(){
-    $("subtitletext").textContent = this.value || " ";
-  });
+  $("subsample").addEventListener("input", applySubtitle);
 
-  var FORMAT_LABEL = { crop:"Crop tengah", blur:"Blur background", fit:"Video utuh + hitam" };
-  var STYLE_LABEL = { kuning:"Kuning tebal ala Shorts", putih:"Putih bersih", kotak:"Putih di kotak hitam" };
-
-  function requestText(item){
-    var lines = [];
-    lines.push("Tolong bikinkan klip 9:16 dari video ini:");
-    lines.push("Link: https://www.youtube.com/watch?v=" + item.videoId);
-    lines.push("Durasi per klip: " + item.duration + " detik");
-    lines.push("Jumlah klip: " + item.count);
-    if(item.mode === "rekomendasi"){
-      lines.push("Bagian: rekomendasi terbaik (pilihkan momen paling nendang)");
-    } else {
-      lines.push("Bagian: mulai dari " + fmtTime(item.start) + " sampai " + fmtTime(item.start + item.duration));
-    }
-    lines.push("Format 9:16: " + FORMAT_LABEL[item.format]);
-    if(item.subtitle){
-      lines.push("Subtitle: ya, otomatis (" + (item.subLang === "otomatis" ? "ikut bahasa video" : item.subLang) +
-        "), gaya " + STYLE_LABEL[item.subStyle].toLowerCase() + ", posisi di " + item.subPos);
-    } else {
-      lines.push("Subtitle: tidak usah");
-    }
-    if(item.note) lines.push("Catatan: " + item.note);
-    return lines.join("\n");
+  /* ---------- file video ---------- */
+  function fileError(msg){
+    var e = $("fileerr");
+    e.textContent = msg || "";
+    e.classList.toggle("show", !!msg);
   }
-
-  function copyText(text, doneMsg){
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); toast(doneMsg); }
-      catch(e){ toast("Gagal menyalin — salin manual dari antrean ya."); }
-      document.body.removeChild(ta);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }).catch(fallback);
-    } else fallback();
-  }
-
-  function renderQueue(){
-    var list = $("queuelist");
-    list.innerHTML = "";
-    $("queuecount").textContent = queue.length + " permintaan";
-    $("qempty").style.display = queue.length ? "none" : "block";
-    $("copyall").disabled = !queue.length;
-
-    queue.forEach(function(item, idx){
-      var div = document.createElement("div");
-      div.className = "qitem";
-
-      var tags = [
-        item.duration + " detik/klip",
-        item.count + " klip",
-        item.mode === "rekomendasi" ? "Rekomendasi terbaik" : "Mulai " + fmtTime(item.start),
-        FORMAT_LABEL[item.format],
-        item.subtitle ? "Subtitle " + (item.subLang === "otomatis" ? "otomatis" : item.subLang) : "Tanpa subtitle"
-      ];
-      var tagsHtml = tags.map(function(t){ return '<span class="tag">' + t + "</span>"; }).join("");
-      var noteHtml = item.note ? '<p class="qnote">Catatan: ' + escapeHtml(item.note) + "</p>" : "";
-
-      div.innerHTML =
-        '<div class="qtop">' +
-          '<img class="qthumb" alt="Thumbnail video" src="https://i.ytimg.com/vi/' + item.videoId + '/mqdefault.jpg">' +
-          '<div class="qlink"><a href="https://www.youtube.com/watch?v=' + item.videoId + '" target="_blank" rel="noopener">youtube.com/watch?v=' + item.videoId + "</a></div>" +
-        "</div>" +
-        '<div class="tags">' + tagsHtml + "</div>" + noteHtml +
-        '<div class="qstatus">Menunggu dikirim ke chat buat diproses</div>' +
-        '<div class="qactions">' +
-          '<button class="btn smallbtn" type="button" data-act="copy">Salin permintaan</button>' +
-          '<button class="btn ghost smallbtn" type="button" data-act="remove">Hapus</button>' +
-        "</div>";
-
-      div.querySelector('[data-act="copy"]').addEventListener("click", function(){
-        copyText(requestText(item), "Permintaan tersalin — tempel & kirim di chat ya.");
-      });
-      div.querySelector('[data-act="remove"]').addEventListener("click", function(){
-        queue.splice(idx,1);
-        renderQueue();
-        toast("Permintaan dihapus dari antrean.");
-      });
-      list.appendChild(div);
-    });
-  }
-
-  function escapeHtml(s){
-    return s.replace(/[&<>"']/g, function(c){
-      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-    });
-  }
-
-  $("addqueue").addEventListener("click", function(){
-    var id = extractId(linkInput.value);
-    if(!id){
-      $("queueerr").classList.add("show");
-      linkInput.focus();
-      window.scrollTo({top:0, behavior:"smooth"});
+  function loadFile(f){
+    fileError("");
+    dlError("");
+    if(!f) return;
+    if(f.type && f.type.indexOf("video/") !== 0){
+      fileError("Itu bukan file video. Pilih file MP4, MOV, atau WebM ya.");
       return;
     }
-    $("queueerr").classList.remove("show");
-    queue.push({
-      videoId: id,
-      duration: state.duration,
-      count: state.count,
-      mode: state.mode,
-      start: startSeconds(),
-      format: state.format,
-      subtitle: state.subtitle,
-      subStyle: state.subStyle,
-      subLang: state.subLang,
-      subPos: state.subPos,
-      note: $("note").value.trim()
+    clipFile = f;
+    if(clipObjectUrl) URL.revokeObjectURL(clipObjectUrl);
+    clipObjectUrl = URL.createObjectURL(f);
+    $("clipfilename").textContent = f.name;
+    $("clipfilemeta").textContent = fmtSize(f.size) + " · membaca video…";
+    $("filemeta").className = "filemeta";
+    $("filemeta").innerHTML = "";
+    $("makeclip").disabled = true;
+    $("playclip").disabled = true;
+    $("playpause").disabled = true;
+    $("dlresult").classList.remove("show");
+
+    mainVideo.onloadedmetadata = function(){
+      state.duration = isFinite(mainVideo.duration) ? mainVideo.duration : 0;
+      var dur = state.duration;
+      $("startrange").max = dur;
+      $("endrange").max = dur;
+      $("startrange").disabled = !dur;
+      $("endrange").disabled = !dur;
+      state.start = 0;
+      state.end = dur ? Math.min(dur, 30) : 30;
+      syncCutUI();
+      $("clipfilemeta").textContent = "Ketuk untuk ganti file video";
+      var meta = $("filemeta");
+      meta.innerHTML =
+        '<span class="tag">Ukuran <b>' + fmtSize(f.size) + "</b></span>" +
+        '<span class="tag">Durasi <b>' + fmtTime(dur) + "</b></span>" +
+        (mainVideo.videoWidth ? '<span class="tag">Resolusi asli <b>' + mainVideo.videoWidth + "×" + mainVideo.videoHeight + "</b></span>" : "") +
+        '<span class="tag">Hasil <b>9:16 HD</b></span>';
+      meta.className = "filemeta show";
+      screen.className = "screen fmt-" + state.format + " hasvideo";
+      $("empty").style.display = "none";
+      $("makeclip").disabled = false;
+      $("playclip").disabled = false;
+      $("playpause").disabled = false;
+      seekTo(0);
+      toast("Video siap — atur potongannya di langkah 2.");
+    };
+    mainVideo.onerror = function(){
+      fileError("File videonya tidak bisa dibaca browser ini. Coba file MP4 lain ya.");
+      $("makeclip").disabled = true;
+    };
+    bgVideo.src = clipObjectUrl;
+    mainVideo.src = clipObjectUrl;
+  }
+
+  var pick = $("filepick");
+  pick.addEventListener("click", function(){
+    var input = document.createElement("input");
+    input.type = "file";
+    input.accept = "video/*";
+    input.addEventListener("change", function(){
+      loadFile(input.files && input.files[0]);
     });
-    renderQueue();
-    toast("Masuk antrean! Salin permintaannya, lalu kirim di chat.");
-    $("queuecard").scrollIntoView({behavior:"smooth", block:"start"});
+    input.click();
+  });
+  ["dragenter", "dragover"].forEach(function(ev){
+    pick.addEventListener(ev, function(e){ e.preventDefault(); pick.classList.add("drag"); });
+  });
+  ["dragleave", "drop"].forEach(function(ev){
+    pick.addEventListener(ev, function(e){ e.preventDefault(); pick.classList.remove("drag"); });
+  });
+  pick.addEventListener("drop", function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(f) loadFile(f);
   });
 
-  $("copyall").addEventListener("click", function(){
-    if(!queue.length) return;
-    var text = queue.map(function(item, i){
-      return "— Permintaan " + (i+1) + " —\n" + requestText(item);
-    }).join("\n\n");
-    copyText(text, "Semua permintaan tersalin — tempel & kirim di chat ya.");
+  /* sinkronkan video latar blur dengan video utama */
+  mainVideo.addEventListener("play", function(){
+    if(Math.abs(bgVideo.currentTime - mainVideo.currentTime) > 0.3) {
+      try { bgVideo.currentTime = mainVideo.currentTime; } catch(e){}
+    }
+    var p = bgVideo.play();
+    if(p && p.catch) p.catch(function(){});
+  });
+  mainVideo.addEventListener("pause", function(){ bgVideo.pause(); });
+  mainVideo.addEventListener("seeked", function(){
+    if(Math.abs(bgVideo.currentTime - mainVideo.currentTime) > 0.3) {
+      try { bgVideo.currentTime = mainVideo.currentTime; } catch(e){}
+    }
+  });
+  mainVideo.addEventListener("timeupdate", function(){
+    $("nowtime").textContent = fmtTime(mainVideo.currentTime);
+    if(previewClip && !recording && mainVideo.currentTime >= state.end){
+      previewClip = false;
+      mainVideo.pause();
+      seekTo(state.start);
+    }
   });
 
-  /* ---------- unduh klip dari file lokal ---------- */
-  var clipFile = null, clipDurationSec = 0;
-  var clipObjectUrl = null, resultObjectUrl = null;
-  var recorder = null, recordTimer = null, recordRaf = null, recording = false;
+  $("playclip").addEventListener("click", function(){
+    if(!clipFile) return;
+    previewClip = true;
+    seekTo(state.start);
+    var p = mainVideo.play();
+    if(p && p.catch) p.catch(function(){});
+  });
+  $("playpause").addEventListener("click", function(){
+    if(!clipFile) return;
+    previewClip = false;
+    if(mainVideo.paused){
+      var p = mainVideo.play();
+      if(p && p.catch) p.catch(function(){});
+    } else {
+      mainVideo.pause();
+    }
+  });
 
+  /* ---------- buat klip HD & unduh ---------- */
   function dlError(msg){
     var e = $("dlerr");
     e.textContent = msg || "";
     e.classList.toggle("show", !!msg);
   }
-  function fmtSize(bytes){
-    if(bytes >= 1048576) return (bytes / 1048576).toFixed(1).replace(".", ",") + " MB";
-    return Math.max(1, Math.round(bytes / 1024)) + " KB";
-  }
-  function refreshClipMeta(){
-    if(!clipFile) return;
-    $("clipfilemeta").textContent = fmtSize(clipFile.size) +
-      (clipDurationSec ? " · durasi " + fmtTime(clipDurationSec) : "") +
-      " · siap dibuat klip " + state.duration + " detik";
-  }
-
-  $("clipfile").addEventListener("change", function(){
-    var f = this.files && this.files[0];
-    dlError("");
-    if(!f) return;
-    clipFile = f;
-    clipDurationSec = 0;
-    if(clipObjectUrl) URL.revokeObjectURL(clipObjectUrl);
-    clipObjectUrl = URL.createObjectURL(f);
-    var v = $("clipsource");
-    $("clipfilename").textContent = f.name;
-    $("clipfilemeta").textContent = fmtSize(f.size) + " · membaca durasi…";
-    $("makeclip").disabled = true;
-    $("dlresult").classList.remove("show");
-    v.onloadedmetadata = function(){
-      clipDurationSec = isFinite(v.duration) ? Math.round(v.duration) : 0;
-      refreshClipMeta();
-      $("makeclip").disabled = false;
-    };
-    v.onerror = function(){
-      dlError("File videonya tidak bisa dibaca browser ini. Coba file MP4 lain ya.");
-      $("makeclip").disabled = true;
-    };
-    v.src = clipObjectUrl;
-  });
 
   function drawSubtitleText(ctx, text, W, H){
-    var fontSize = state.subStyle === "kuning" ? 54 : 48;
-    var maxWidth = W - 72;
+    var scale = W / 720;
+    var fontSize = (state.subStyle === "kuning" ? 54 : 48) * scale;
+    var maxWidth = W - 72 * scale;
     function wrap(size){
       ctx.font = size + 'px "Archivo Black", sans-serif';
       var words = text.split(/\s+/), lines = [], line = "";
@@ -844,8 +737,8 @@
       return lines;
     }
     var lines = wrap(fontSize);
-    while(lines.length > 3 && fontSize > 34){
-      fontSize -= 6;
+    while(lines.length > 3 && fontSize > 34 * scale){
+      fontSize -= 6 * scale;
       lines = wrap(fontSize);
     }
     ctx.font = fontSize + 'px "Archivo Black", sans-serif';
@@ -853,17 +746,17 @@
     ctx.textBaseline = "middle";
     var lineHeight = fontSize * 1.28;
     var total = lines.length * lineHeight;
-    var centerY = state.subPos === "tengah" ? H / 2 : H - 190;
+    var centerY = state.subPos === "tengah" ? H / 2 : H - 190 * scale;
     lines.forEach(function(l, i){
       var y = centerY - total / 2 + lineHeight * (i + 0.5);
       if(state.subStyle === "kotak"){
         var w = ctx.measureText(l).width;
         ctx.fillStyle = "rgba(0,0,0,.78)";
-        ctx.fillRect((W - w) / 2 - 18, y - fontSize * 0.62, w + 36, fontSize * 1.24);
+        ctx.fillRect((W - w) / 2 - 18 * scale, y - fontSize * 0.62, w + 36 * scale, fontSize * 1.24);
         ctx.fillStyle = "#fff";
         ctx.fillText(l, W / 2, y);
       } else {
-        ctx.lineWidth = 10;
+        ctx.lineWidth = 10 * scale;
         ctx.strokeStyle = "rgba(0,0,0,.9)";
         ctx.lineJoin = "round";
         ctx.strokeText(l, W / 2, y);
@@ -874,7 +767,7 @@
   }
 
   function drawClipFrame(){
-    var v = $("clipsource"), c = $("clipcanvas"), ctx = c.getContext("2d");
+    var v = mainVideo, c = $("clipcanvas"), ctx = c.getContext("2d");
     var W = c.width, H = c.height, vw = v.videoWidth, vh = v.videoHeight;
     if(!vw || !vh) return;
     ctx.save();
@@ -884,8 +777,8 @@
     function cover(blur){
       var scale = Math.max(W / vw, H / vh), w = vw * scale, h = vh * scale;
       if(blur){
-        var pad = 60;
-        ctx.filter = "blur(36px) brightness(0.72)";
+        var pad = W * 0.08;
+        ctx.filter = "blur(" + Math.round(W * 0.05) + "px) brightness(0.72)";
         ctx.drawImage(v, (W - w) / 2 - pad, (H - h) / 2 - pad, w + pad * 2, h + pad * 2);
         ctx.filter = "none";
       } else {
@@ -934,11 +827,12 @@
     resultObjectUrl = URL.createObjectURL(blob);
     var link = $("downloadlink");
     link.href = resultObjectUrl;
-    link.setAttribute("download", "auto-clip-9-16." + ext);
+    link.setAttribute("download", "auto-clip-9-16-hd." + ext);
     $("dlvideo").src = resultObjectUrl;
-    $("dlmeta").textContent = "Klip 9:16 siap · format " + ext.toUpperCase() + " · " + fmtSize(blob.size);
+    $("dlmeta").textContent = "Klip 9:16 " + QUALITY[state.quality].label + " siap · format " +
+      ext.toUpperCase() + " · " + fmtSize(blob.size);
     $("dlresult").classList.add("show");
-    toast("Klipnya jadi! Tekan tombol Unduh video ya.");
+    toast("Klip HD-nya jadi! Tekan tombol Unduh video ya.");
     $("dlresult").scrollIntoView({behavior: "smooth", block: "nearest"});
   }
 
@@ -947,13 +841,15 @@
     recording = false;
     if(recordRaf) cancelAnimationFrame(recordRaf);
     if(recordTimer) clearTimeout(recordTimer);
-    $("clipsource").pause();
+    mainVideo.pause();
     if(recorder && recorder.state !== "inactive") recorder.stop();
   }
   $("stopclip").addEventListener("click", stopRecording);
 
   function startRecording(start, length){
-    var v = $("clipsource"), c = $("clipcanvas");
+    var v = mainVideo, c = $("clipcanvas");
+    var q = QUALITY[state.quality];
+    c.width = q.w; c.height = q.h;
     var stream;
     try {
       stream = c.captureStream(30);
@@ -968,7 +864,7 @@
     var mime = pickMime();
     var chunks = [];
     try {
-      var opts = {videoBitsPerSecond: 6000000, audioBitsPerSecond: 128000};
+      var opts = {videoBitsPerSecond: q.vbps, audioBitsPerSecond: 192000};
       if(mime) opts.mimeType = mime;
       recorder = new MediaRecorder(stream, opts);
     } catch(e) {
@@ -979,11 +875,12 @@
     recorder.onstop = function(){ finishRecording(chunks, recorder.mimeType || mime); };
 
     recording = true;
+    previewClip = false;
     $("makeclip").disabled = true;
     $("dlresult").classList.remove("show");
     $("dlprogress").classList.add("show");
     $("dlbar").style.width = "0%";
-    $("dlprogresstext").textContent = "Menyiapkan klip…";
+    $("dlprogresstext").textContent = "Menyiapkan klip " + q.label + "…";
 
     var began = false;
     function begin(){
@@ -997,10 +894,10 @@
         drawClipFrame();
         var elapsed = (Date.now() - t0) / 1000;
         $("dlbar").style.width = Math.min(100, elapsed / length * 100) + "%";
-        $("dlprogresstext").textContent = "Membuat klip… " +
+        $("dlprogresstext").textContent = "Membuat klip " + q.label + "… " +
           Math.min(Math.round(length), Math.ceil(elapsed)) + " dari " + Math.round(length) +
           " detik. Jangan tutup halaman ini ya.";
-        if(elapsed >= length || v.ended){ stopRecording(); return; }
+        if(elapsed >= length || v.ended || v.currentTime >= state.end){ stopRecording(); return; }
         recordRaf = requestAnimationFrame(tick);
       }
       tick();
@@ -1034,36 +931,34 @@
 
   $("makeclip").addEventListener("click", function(){
     dlError("");
-    var v = $("clipsource"), c = $("clipcanvas");
-    if(!clipFile || !v.src){
-      dlError("Pilih dulu file videonya ya.");
+    var c = $("clipcanvas");
+    if(!clipFile || !mainVideo.src){
+      dlError("Pilih dulu file videonya di langkah 1 ya.");
       return;
     }
     if(!window.MediaRecorder || !c.captureStream){
       dlError("Browser ini belum mendukung pembuatan klip langsung. Coba Chrome, Edge, atau Safari versi terbaru ya.");
       return;
     }
-    var start = state.mode === "manual" ? startSeconds() : 0;
-    if(isFinite(v.duration) && start >= v.duration){
-      dlError("Menit mulainya melewati durasi video. Kecilkan menit mulainya di langkah 2 ya.");
+    var length = state.end - state.start;
+    if(length < 1){
+      dlError("Potongannya terlalu pendek. Geser penanda selesai biar minimal 1 detik ya.");
       return;
     }
-    var length = state.duration;
-    if(isFinite(v.duration)) length = Math.min(length, Math.max(1, v.duration - start));
     if(document.fonts && document.fonts.load){
       document.fonts.load('54px "Archivo Black"').then(function(){
-        startRecording(start, length);
+        startRecording(state.start, length);
       }).catch(function(){
-        startRecording(start, length);
+        startRecording(state.start, length);
       });
     } else {
-      startRecording(start, length);
+      startRecording(state.start, length);
     }
   });
 
   if(document.fonts && document.fonts.load) document.fonts.load('54px "Archivo Black"');
+  syncCutUI();
   applySubtitle();
-  renderQueue();
 })();
 </script>
 </body>
